@@ -4,7 +4,7 @@ The following commands can be executed via context menus and/or the [Command Pal
 
 | Name | Description |
 | --- | --- |
-| Create SPL Application | Creates a minimal SPL application containing a `.spl` file and an `info.xml` file |
+| Create an IBM Streams Application from Template | Creates a minimal SPL application containing a `.spl` file and an `info.xml` file |
 | Remove Build Output Channels | Removes build output channels that are automatically created in the OUTPUT panel after executing build commands |
 
 ## Build
