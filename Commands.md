@@ -24,9 +24,9 @@ The following commands can be executed via context menus and/or the [Command Pal
 | Open IBM Cloud Pak for Data Dashboard | <ul><li>Opens the IBM Cloud Pak for Data Dashboard in a web browser</li><li>Only available when the version of the default Streams instance is: *IBM Cloud Pak for Data deployment*</li></ul> |
 | Open IBM Cloud Dashboard | <ul><li>Opens the IBM Cloud Dashboard in a web browser</li><li>Only available when the version of the default Streams instance is: *IBM Streaming Analytics on IBM Cloud*</li></ul>
 | Show Job Graph | <ul><li>Shows the Streams job graph for monitoring jobs</li><li>Only available when the version of the default Streams instance is: *IBM Cloud Pak for Data deployment* or *IBM Streams standalone deployment*</li></ul> |
-| Set IBM Streams Toolkit Paths | Updates the [*Environment: Toolkit Paths*](./Settings) setting |
-| List Available IBM Streams Toolkits | Displays the build service toolkits and local toolkits specified in the [*Environment: Toolkit Paths*](./Settings) setting |
-| Refresh IBM Streams Toolkits | Fetches the build service toolkits and picks up changes to the [*Environment: Toolkit Paths*](./Settings) setting |
+| Set IBM Streams Toolkit Paths | Updates the [**Toolkit Paths**](./Settings) setting |
+| List Available IBM Streams Toolkits | Displays the build service toolkits and local toolkits specified in the [**Toolkit Paths**](./Settings) setting |
+| Refresh IBM Streams Toolkits | Fetches the build service toolkits and picks up changes to the [**Toolkit Paths**](./Settings) setting |
 
 ## Streams Explorer
 
