@@ -2,6 +2,12 @@ A [toolkit](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.st
 
 The Streams platform includes many toolkits, each with useful operators and functions. For example, the operators used to connect to Apache Kafka are in the [Kafka toolkit](https://github.com/IBMStreams/streamsx.kafka). Almost all Streams applications that you create will use one or more external toolkits.
 
+- [Toolkits and developing SPL applications](#toolkits-and-developing-spl-applications)
+- [Finding a toolkit](#finding-a-toolkit)
+- [Adding a toolkit](#adding-a-toolkit)
+- [Using a toolkit](#using-a-toolkit)
+- [Bundled toolkits](#bundled-toolkits)
+
 ## Toolkits and developing SPL applications
 
 SPL code editing features ([IntelliSense](https://code.visualstudio.com/docs/editor/intellisense)) are powered by the SPL language server, which relies on toolkits to provide content (e.g., operator details on hover). These toolkits fall into two categories:
