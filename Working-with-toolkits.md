@@ -19,7 +19,7 @@ To view the toolkits that this extension is using:
 
 ## Finding a toolkit
 
-You can search for open-source Streams toolkits in [GitHub](https://github.com/IBMStreams) or [develop a custom toolkit](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.streams.dev.doc/doc/creating_toolkits.html).
+You can search for open-source Streams toolkits in [GitHub](https://github.com/search?q=topic%3Atoolkit+org%3AIBMStreams&type=Repositories) or [develop a custom toolkit](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.streams.dev.doc/doc/creating_toolkits.html).
 
 ## Adding a toolkit
 
