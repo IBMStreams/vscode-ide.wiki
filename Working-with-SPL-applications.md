@@ -1,5 +1,7 @@
 A [stream processing application](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.streams.dev.doc/doc/streaming_applications.html) is a collection of operators, all of which process streams of data. Typically, [Streams Processing Language](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.streams.splangref.doc/doc/spl-container.html) (SPL) is used for creating Streams applications.
 
+> Note: Mixed-mode SPL applications are supported with some caveats. For more information, see [Working with mixed-mode SPL applications](Working-with-mixed-mode-SPL-applications).
+
 - [Creating a SPL application](#creating-a-spl-application)
 - [Editing a SPL application](#editing-a-spl-application)
 - [Building and submitting a SPL application](#building-and-submitting-a-spl-application)
@@ -94,6 +96,23 @@ For an enhanced development experience, it is recommended that you set the VS Co
 ## Building and submitting a SPL application
 
 When you have finished developing an application, build and/or submit it.
+
+### Before you begin
+
+If you plan to build and/or submit your application(s) from a `Makefile`, you must configure your [`sc`](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_4.3.0/com.ibm.streams.ref.doc/doc/sc.html) command invocation to pull in toolkit dependencies using `-t, --spl-path=path`.
+
+| Toolkit type | Toolkit lookup path |
+| --- | --- |
+| Streams product toolkits | `$(STREAMS_INSTALL)/toolkits` |
+| Toolkits that were uploaded to the Streams build service (Streams 5.0+ only) | `$(STREAMS_USER_EXT)/streams-toolkits` |
+| Local toolkits included the [**Toolkit Paths**](Settings) setting | `../toolkits` |
+
+Example:
+
+```makefile
+all:
+	sc -M yournamespace::YourMainComposite -t $(STREAMS_INSTALL)/toolkits:$(STREAMS_USER_EXT)/streams-toolkits:../toolkits
+```
 
 ### Procedure
 
