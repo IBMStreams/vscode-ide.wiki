@@ -1,7 +1,5 @@
 A [stream processing application](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.streams.dev.doc/doc/streaming_applications.html) is a collection of operators, all of which process streams of data. Typically, [Streams Processing Language](https://www.ibm.com/support/knowledgecenter/en/SSCRJU_5.3/com.ibm.streams.splangref.doc/doc/spl-container.html) (SPL) is used for creating Streams applications.
 
-> Note: Mixed-mode SPL applications are supported with some caveats. For more information, see [Working with mixed-mode SPL applications](Working-with-mixed-mode-SPL-applications).
-
 - [Creating a SPL application](#creating-a-spl-application)
 - [Editing a SPL application](#editing-a-spl-application)
 - [Building and submitting a SPL application](#building-and-submitting-a-spl-application)
