@@ -21,7 +21,7 @@ To view the toolkits that this extension is using:
 
 1.  Bring up the Streams Explorer view by clicking on the IBM Streams icon in the **Activity Bar** on the side of VS Code, or execute the **View: Show Streams Explorer** command.
 1.  Find the **TOOLKITS** panel where the toolkit names and versions are displayed.
-    - Note that if the bundled toolkits are being used, the **Build service** section will display **None available**.
+    > Note: If the bundled toolkits are being used, the **Build service** section will display **None available**.
 
 ## Finding a toolkit
 
