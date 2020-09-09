@@ -102,14 +102,14 @@ If you plan to build and/or submit your application(s) from a `Makefile`, you mu
 | Toolkit type | Toolkit lookup path |
 | --- | --- |
 | Streams product toolkits | `$(STREAMS_INSTALL)/toolkits` |
-| Toolkits that were uploaded to the Streams build service (Streams 5.0+ only) | `$(STREAMS_USER_EXT)/streams-toolkits` |
+| Toolkits that were uploaded to the Streams build service (Streams 5.0+ only) | `$(STREAMS_BUILDSERVICE_TOOLKITS)` |
 | Local toolkits included the [**Toolkit Paths**](Settings) setting | `../toolkits` |
 
 Example:
 
 ```makefile
 all:
-	sc -M yournamespace::YourMainComposite -t $(STREAMS_INSTALL)/toolkits:$(STREAMS_USER_EXT)/streams-toolkits:../toolkits
+	sc -M yournamespace::YourMainComposite -t $(STREAMS_INSTALL)/toolkits:$(STREAMS_BUILDSERVICE_TOOLKITS):../toolkits
 ```
 
 ### Procedure
