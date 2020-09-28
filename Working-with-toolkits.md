@@ -5,6 +5,7 @@ The Streams platform includes many toolkits, each with useful operators and func
 - [Toolkits and developing SPL applications](#toolkits-and-developing-spl-applications)
 - [Finding a toolkit](#finding-a-toolkit)
 - [Adding a toolkit](#adding-a-toolkit)
+- [Removing a toolkit](#removing-a-toolkit)
 - [Using a toolkit](#using-a-toolkit)
 - [Bundled toolkits](#bundled-toolkits)
 
@@ -20,7 +21,7 @@ SPL code editing features ([IntelliSense](https://code.visualstudio.com/docs/edi
 To view the toolkits that this extension is using:
 
 1.  Bring up the Streams Explorer view by clicking on the IBM Streams icon in the **Activity Bar** on the side of VS Code, or execute the **View: Show Streams Explorer** command.
-1.  Find the **TOOLKITS** panel where the toolkit names and versions are displayed.
+1.  Find the **TOOLKITS** section where the toolkit names and versions are displayed.
     > Note: If the bundled toolkits are being used, the **Build service** section will display **None available**.
 
 ## Finding a toolkit
@@ -29,16 +30,63 @@ You can search for open-source Streams toolkits in [GitHub](https://github.com/s
 
 ## Adding a toolkit
 
-If your Streams application uses a toolkit that is not bundled with this extension or is not included as part of the Streams build service, you must add the toolkit.
+If your Streams application uses a toolkit that is not bundled with this extension or is not included as part of the Streams build service for the default Streams instance, you must add the toolkit locally or to the build service. Adding the toolkit to the build service is beneficial if the toolkit is large; you only need to upload the toolkit once rather than uploading the toolkit with every application build.
+
+> Note: In order for a toolkit to be recognized, it must be already indexed (i.e., it must have an up-to-date [`toolkit.xml`](https://www.ibm.com/support/knowledgecenter/SSCRJU_5.3/com.ibm.streams.dev.doc/doc/toolkitartifacts.html) file).
+
+### Adding a local toolkit
 
 1.  Designate a folder on your machine where Streams toolkits will be stored.
 1.  Place the toolkit to add in the designated toolkits folder.
-1.  Update the **Toolkit Paths** setting to point to the designated toolkits folder (must be an absolute path). You can either use the [Settings editor](https://code.visualstudio.com/docs/getstarted/settings#_settings-editor) or execute the [**Set IBM Streams Toolkit Paths**](Commands) command from the [Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
+1.  Update the [**Toolkit Paths**](Settings) setting to point to the designated toolkits folder (must be an absolute path). You can either:
+    - Use the [Settings editor](https://code.visualstudio.com/docs/getstarted/settings#_settings-editor).
+    - Bring up the [Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) and select [**Set IBM Streams Toolkit Paths**](Commands#environment).
+    - Bring up the Streams Explorer view and expand the **TOOLKITS** section. Then, hover over the **Local** node and click on the **Add Toolkit Path** icon ![Add Toolkit Path](https://github.com/IBMStreams/vscode-ide/blob/main/images/icons/light/add--alt.svg?raw=true "Add Toolkit Path") that appears on the right.
+
+The **TOOLKITS** section in the Streams Explorer view will display the toolkits in the toolkit paths.
 
 > Notes:
-> - In order for a toolkit to be recognized, it must be already indexed (i.e., it must have an up-to-date [`toolkit.xml`](https://www.ibm.com/support/knowledgecenter/SSCRJU_5.3/com.ibm.streams.dev.doc/doc/toolkitartifacts.html) file).
 > - The **Toolkit Paths** setting accepts paths to multiple toolkits folders (comma or semicolon separated), but it is recommended to use a single folder.
 > - Developing a custom toolkit in a folder that is part of the **Toolkit Paths** setting is _not_ recommended. Only indexed toolkits should be specified in the setting.
+
+### Adding a toolkit to the Streams build service
+
+> Note: This is only available when the version of the default Streams instance is: *IBM Cloud Pak for Data deployment* or *IBM Streams standalone deployment*.
+
+1.  Either:
+    - Bring up the [Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) and select [**Add Toolkit to Streams Build Service**](Commands#environment).
+    - Bring up the Streams Explorer view and expand the **TOOLKITS** section. Then, hover over the **Build service** node and click on the [**Add Toolkit to Streams Build Service**](Commands#environment) icon ![Add Toolkit to Streams Build Service icon](https://github.com/IBMStreams/vscode-ide/blob/main/images/icons/light/add--alt.svg?raw=true "Add Toolkit to Streams Build Service") that appears on the right.
+    - Bring up the Explorer view and right-click on a toolkit folder that contains an indexed toolkit (with a `toolkit.xml` file) or a `toolkit.xml` file. Then, select [**Add Toolkit to Streams Build Service**](Commands#environment).
+1.  In the dialog that appears, you may browse to a different toolkit folder or accept the selected toolkit folder. Click on the **Set as toolkit folder** button.
+
+If the toolkit is successfully added, the **TOOLKITS** section in the Streams Explorer view will display the new toolkit.
+
+## Removing a toolkit
+
+If you no longer need a toolkit, you may remove it so that this extension no longer tracks it.
+
+### Removing a local toolkit
+
+To remove an individual toolkit, manually delete or move the toolkit from the toolkit folder. Bring up the Streams Explorer view and expand the **TOOLKITS** section. Then, hover over the local toolkit node and click on the **View Toolkit** icon ![View Toolkit](https://github.com/IBMStreams/vscode-ide/blob/main/images/icons/light/launch.svg?raw=true "View Toolkit") that appears on the right. This will reveal the toolkit in your OS file manager where you may delete or move the toolkit.
+
+To remove an entire toolkit folder, update the [**Toolkit Paths**](Settings) setting so that it no longer points to the toolkits folder where the toolkit is contained. You can either:
+
+- Use the [Settings editor](https://code.visualstudio.com/docs/getstarted/settings#_settings-editor).
+- Bring up the [Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) and select [**Set IBM Streams Toolkit Paths**](Commands#environment).
+- Bring up the Streams Explorer view and expand the **TOOLKITS** section. Then, hover over the **Local** node and click on the **Remove Toolkit Paths** icon ![Remove Toolkit Paths](https://github.com/IBMStreams/vscode-ide/blob/main/images/icons/light/subtract--alt.svg?raw=true "Add Remove Toolkit Paths") that appears on the right.
+
+The **TOOLKITS** section in the Streams Explorer view will no longer display the removed toolkit(s).
+
+### Removing a toolkit from the Streams build service
+
+> Note: This is only available when the version of the default Streams instance is: *IBM Cloud Pak for Data deployment* or *IBM Streams standalone deployment*.
+
+1.  Either:
+    - Bring up the [Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) and select [**Remove Toolkits from Streams Build Service**](Commands#environment).
+    - Bring up the Streams Explorer view and expand the **TOOLKITS** section. Then, hover over the **Build service** node and click on the [**Remove Toolkits from Streams Build Service**](Commands#environment) icon ![Remove Toolkits from Streams Build Service icon](https://github.com/IBMStreams/vscode-ide/blob/main/images/icons/light/subtract--alt.svg?raw=true "Remove Toolkits from Streams Build Service") that appears on the right.
+1.  Select one or more toolkits to remove.
+
+If the toolkit(s) are successfully removed, the **TOOLKITS** section in the Streams Explorer view will no longer show the toolkit(s).
 
 ## Using a toolkit
 
@@ -64,7 +112,11 @@ To use functions, operators, and types that are defined in a toolkit, configure 
     }
     ```
 
+When building your SPL application, toolkit dependencies are resolved automatically. If you are building from a `Makefile`, ensure that you [specify the toolkit lookup paths](https://github.ibm.com/IBM-Streams/vscode-ide-internal/wiki/Working-with-SPL-applications#before-you-begin).
+
 ## Bundled toolkits
+
+The following toolkits are bundled with this extension.
 
 | Name | Description | Version |
 | --- | --- | :---: |
